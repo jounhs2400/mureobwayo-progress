@@ -129,40 +129,29 @@
         "title": "생활방패 · 문자 정리",
         "status": "basic",
         "state": "in_progress",
-        "feasibility": "무료 브라우저 규칙 MVP 구현 · 휴대폰 검증·Deep Agent 연결 대기",
-        "description": "붙여넣거나 캡처한 문자를 광고·생활 안내·개인 연락·기타로 임시 분류하고, 설치·인증정보·송금 요구와 외부 주소 등 확인할 문구를 표시합니다.",
+        "feasibility": "읽기 전용 Android 로컬 MVP 코드 작성 · APK 빌드/설치/실제 수신 검증 대기",
+        "description": "갤럭시 설치형 테스트 앱에서 실제 받은 SMS를 직접 읽어 광고·생활 안내·개인 연락·기타로 분류하고, 확인할 문구를 표시하는 연결 코드를 작성했습니다. 공개 웹은 문자함을 읽지 못합니다.",
         "done": [
           "홈 변경 없이 사진 메뉴 안의 문자 항목과 대화창에 통합",
           "규칙 기반 분류와 원문 줄별 노랑·빨강 표시, 캡처 좌표 표시 연결",
           "문자 속 링크·번호는 실행하지 않으며 공식 확인 안내 제공",
           "저장 동의·중복 방지·종류별 조회·삭제 확인 구현",
           "신규 문자 규칙 12건과 기존 대화·사진 기능 테스트 10건 통과",
-          "가상 문자 캡처의 실제 OCR→원문 확인→원본 URL 좌표 형광펜 표시 검증"
+          "가상 문자 캡처의 실제 OCR→원문 확인→원본 URL 좌표 형광펜 표시 검증",
+          "기존 홈 HTML 그대로 포함하는 Android 연결부, 동의/READ_SMS/RECEIVE_SMS 요청 코드 작성",
+          "실제 SMS Provider 읽기·수신 이벤트/ContentObserver·기기 내 분류 인덱스 코드 작성 (실기기 미검증)",
+          "원격 웹과 분리한 origin/최상위 프레임 제한 bridge, 분류 변경 확인/연결 해제 코드 작성",
+          "JDK17로 분류기 컴파일 및 JS와 가상 문자 12건 결과 일치 확인 (Android 전체 빌드 아님)"
         ],
         "remaining": [
-          "실제 휴대폰 문자 캡처·OCR·음성 출력 검증",
-          "Deep Agents의 원문 조회·개인화 판단과 연결",
-          "일반 문자 오탐·새로운 사기 문구 누락 평가"
+          "Android SDK/빌드 도구 준비 후 APK 전체 빌드 확인",
+          "제한 SMS 권한을 허용하는 테스트 설치 방식과 실제 갤럭시 모델 확인",
+          "실제 수신·재실행·권한 거절/철회·배터리 제한·두 SIM 검증",
+          "Android 앱의 TTS/카메라/음성/지도 등 기존 기능 동작 검증",
+          "Google Play 배포 권한 정책 검토 및 Deep Agents 연결"
         ],
         "backend_test": false,
-        "ready_scope": "문자 원문 확인·분류·주의 문구 표시·듣기·기기 내 저장/분류 보기"
-      },
-      {
-        "id": "appliance",
-        "title": "가전 해결",
-        "status": "planned",
-        "state": "planned",
-        "feasibility": "모델·매뉴얼 한정 가능",
-        "description": "정확한 모델과 매뉴얼을 읽은 뒤 안내 또는 AS 초안을 준비합니다.",
-        "done": [
-          "가전 기록 구획·합성 시나리오"
-        ],
-        "remaining": [
-          "실제 모델별 매뉴얼 근거 확보",
-          "기기 사진→오류 확인→안내 완주"
-        ],
-        "backend_test": false,
-        "ready_scope": ""
+        "ready_scope": "웹의 수동 확인은 사용 가능 · 갤럭시 자동 분류는 코드/순수 Java 규칙 검증 단계"
       },
       {
         "id": "mobility",
@@ -329,7 +318,6 @@
           "items": [
             "shield",
             "health",
-            "appliance",
             "mobility",
             "support"
           ]
@@ -617,10 +605,6 @@
           ],
           [
             "deep",
-            "appliance"
-          ],
-          [
-            "deep",
             "mobility"
           ],
           [
@@ -683,7 +667,7 @@
             "x": 900,
             "y": 20,
             "status": "basic",
-            "description": "붙여넣거나 캡처한 문자를 광고·생활 안내·개인 연락·기타로 임시 분류하고, 설치·인증정보·송금 요구와 외부 주소 등 확인할 문구를 표시합니다."
+            "description": "갤럭시 설치형 테스트 앱에서 실제 받은 SMS를 직접 읽어 광고·생활 안내·개인 연락·기타로 분류하고, 확인할 문구를 표시하는 연결 코드를 작성했습니다. 공개 웹은 문자함을 읽지 못합니다."
           },
           {
             "id": "health",
@@ -692,14 +676,6 @@
             "y": 165,
             "status": "planned",
             "description": "약봉투 문구 읽기는 있습니다. 증상 이력·진료 요약·가족 공유의 통합은 계획 단계입니다."
-          },
-          {
-            "id": "appliance",
-            "label": "🏠 가전 해결",
-            "x": 900,
-            "y": 310,
-            "status": "planned",
-            "description": "모델·매뉴얼·수리 이력에 근거한 판단. 합성 시나리오 준비 단계입니다."
           },
           {
             "id": "mobility",
@@ -926,14 +902,14 @@
   },
   "verification": {
     "passed": 42,
-    "checked_at": "2026-12-12T03:09:50.970330+00:00",
+    "checked_at": "2026-12-12T03:38:57.890322+00:00",
     "scope": "Python 로컬 테스트·스크립트 모델 그래프·모의 기기 이벤트. 실제 구독 추론·휴대폰·워치·메시지 수신은 미검증.",
     "fresh": true
   },
   "changes": [],
   "file_count": 21,
   "public_snapshot": true,
-  "signature": "1585f74bfa5b60a4e4e46db44a30f6f9f4e03283f44e8d6827f6637a5565e99b",
-  "checked_at": "2026-12-12T03:30:48.123885+00:00",
+  "signature": "1d47991cbe3265657b8631585cefd036fba6e2cf7689b18b54a62ac04e70ea8f",
+  "checked_at": "2026-12-12T03:39:30.324013+00:00",
   "poll_seconds": 30
 }
