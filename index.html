@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>물어봐요 · 실시간 구조도</title><link rel="stylesheet" href="viewer.css?v=2"></head><body data-public="true">
+<header><div><span class="eyebrow">개발 상황판 · 기존 서비스 화면과 별도</span><h1>물어봐요 <span>실시간 구조도</span></h1></div><div class="sync"><strong id="connection">연결 중…</strong><span id="updated">코드 변경을 확인하고 있어요</span></div></header>
+<nav id="tabs" aria-label="구조도 선택"></nav>
+<div class="toolbar"><div class="legend"><span class="basic">일반 테두리 · 기본 범위 사용 가능</span><span class="pending">주황 테두리 · 진행 중</span><span class="blocked-label">빨간 테두리 · 문제 있음</span><span class="planned">점선 · 계획</span></div><div><button id="minus" aria-label="축소">－</button><button id="fit">전체 맞춤</button><button id="plus" aria-label="확대">＋</button><button id="refresh">지금 확인</button></div></div>
+<div id="summary" class="summary"></div><main><section class="canvas" id="viewport" aria-label="기능 관계 구조도"><div id="board" hidden></div><div id="extent"><div id="plane"><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div></div></section><aside><h2 id="detail-title">기능을 눌러보세요</h2><p id="detail-text">현재 상태와 연결된 코드 파일을 볼 수 있어요.</p><div id="detail-files"></div><h2 class="change-title">최근 코드 변경</h2><div id="changes"><p>열어둔 뒤 감지한 변경이 여기에 표시됩니다.</p></div></aside></main>
+<footer><span id="note">코드와 구조 파일 변경을 2초마다 확인합니다.</span><span>기능 관계는 structure.json 기준 · 코드 존재만으로 작동 완료를 판정하지 않습니다.</span></footer>
+<script src="viewer.js?v=2"></script></body></html>

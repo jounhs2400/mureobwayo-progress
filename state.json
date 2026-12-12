@@ -1,0 +1,939 @@
+{
+  "manifest": {
+    "title": "물어봐요 개발 구조도",
+    "state_legend": {
+      "ready": "기본 범위 사용 가능",
+      "in_progress": "진행 중",
+      "blocked": "문제 있음",
+      "planned": "계획"
+    },
+    "features": [
+      {
+        "id": "reading",
+        "title": "사진·문서 읽기",
+        "status": "basic",
+        "state": "ready",
+        "feasibility": "MVP 가능",
+        "description": "사진 글자 인식·원문 확인·키워드 형광펜·설명 메모를 제공합니다.",
+        "done": [
+          "실제 한국어 사진 OCR 확인",
+          "가상 계약서 원본 위치 형광펜 확인",
+          "표시 이미지 저장 버튼·음성 듣기 버튼"
+        ],
+        "remaining": [
+          "휴대폰 촬영·음성 출력 추가 검증",
+          "AI 자유 해석·법적 판정 미연결"
+        ],
+        "backend_test": false,
+        "ready_scope": "사진 OCR·원문 확인·키워드 표시"
+      },
+      {
+        "id": "chat",
+        "title": "도우미 대화창",
+        "status": "basic",
+        "state": "ready",
+        "feasibility": "MVP 가능",
+        "description": "기존 메뉴 위치를 유지한 말풍선 대화와 첨부 화면입니다.",
+        "done": [
+          "텍스트 전송·말풍선·답변 듣기 버튼",
+          "사진 첨부 OCR → 원문 확인 흐름 검증",
+          "PDF·텍스트 추출 코드"
+        ],
+        "remaining": [
+          "구독 AI 자유 대화 연결",
+          "PDF·클립보드·휴대폰 파일 선택 추가 검증"
+        ],
+        "backend_test": false,
+        "ready_scope": "첨부 대화창·무료 도구 모드"
+      },
+      {
+        "id": "memory",
+        "title": "개인화 기억 주머니",
+        "status": "backend",
+        "state": "in_progress",
+        "feasibility": "MVP 가능",
+        "description": "일상어·날짜로 확인된 기록을 찾아, 모호하면 되묻습니다.",
+        "done": [
+          "SQLite 사용자별 기록·출처·버전",
+          "저장·수정·삭제 확인 절차",
+          "상대 날짜·다중 후보·기록 없음 처리",
+          "A/B/C 재생·Deep Agents 그래프 도구 테스트"
+        ],
+        "remaining": [
+          "기존 대화창에 기억 확인 카드 연결",
+          "실제 구독 모델 추론 연결"
+        ],
+        "backend_test": true,
+        "ready_scope": ""
+      },
+      {
+        "id": "agent",
+        "title": "통합 Deep Agent",
+        "status": "pending",
+        "state": "in_progress",
+        "feasibility": "조건부 가능",
+        "description": "핵심 의미 판단과 도구 호출을 맡는 Python 실행 구조입니다.",
+        "done": [
+          "Deep Agents 설치·그래프 구성",
+          "읽기·비교·기억 도구 등록",
+          "테스트 모델로 실제 그래프의 검색 도구 호출 확인"
+        ],
+        "remaining": [
+          "구독 Codex 어댑터 구현·실제 호출 검증",
+          "자유 대화·개인화 판단 성능 평가"
+        ],
+        "backend_test": true,
+        "ready_scope": ""
+      },
+      {
+        "id": "voice",
+        "title": "큰 음성 버튼·음성 안내",
+        "status": "pending",
+        "state": "blocked",
+        "feasibility": "기기 검증 필요",
+        "description": "기존 음성 중심 화면을 유지합니다.",
+        "done": [
+          "한 번 시작·한 번 종료 상태 로직",
+          "권한·취소·실패 안내",
+          "브라우저 음성 읽기 버튼"
+        ],
+        "remaining": [
+          "iPhone 실제 음성 인식 실패 미해결",
+          "어르신 발음·TTS 출력 기기 검증"
+        ],
+        "backend_test": false,
+        "ready_scope": "",
+        "problem": "iPhone에서 허용 후에도 음성 인식 실패. 원인 미확정."
+      },
+      {
+        "id": "health",
+        "title": "건강 동행",
+        "status": "planned",
+        "state": "in_progress",
+        "feasibility": "자료 기반 MVP 가능",
+        "description": "약봉투 원문 읽기와 진료·증상 이력 요약을 결합할 계획입니다.",
+        "done": [
+          "약봉투 복용·주의 문구 발췌",
+          "기억 주머니의 약·진료 기록 저장 기반"
+        ],
+        "remaining": [
+          "진료 요약 통합",
+          "확인된 공식 약 자료 조회",
+          "가족 공유·일정 등록 승인 연결"
+        ],
+        "backend_test": false,
+        "ready_scope": ""
+      },
+      {
+        "id": "shield",
+        "title": "생활방패 · 문자 정리",
+        "status": "basic",
+        "state": "in_progress",
+        "feasibility": "무료 브라우저 규칙 MVP 구현 · 휴대폰 검증·Deep Agent 연결 대기",
+        "description": "붙여넣거나 캡처한 문자를 광고·생활 안내·개인 연락·기타로 임시 분류하고, 설치·인증정보·송금 요구와 외부 주소 등 확인할 문구를 표시합니다.",
+        "done": [
+          "홈 변경 없이 사진 메뉴 안의 문자 항목과 대화창에 통합",
+          "규칙 기반 분류와 원문 줄별 노랑·빨강 표시, 캡처 좌표 표시 연결",
+          "문자 속 링크·번호는 실행하지 않으며 공식 확인 안내 제공",
+          "저장 동의·중복 방지·종류별 조회·삭제 확인 구현",
+          "신규 문자 규칙 12건과 기존 대화·사진 기능 테스트 10건 통과",
+          "가상 문자 캡처의 실제 OCR→원문 확인→원본 URL 좌표 형광펜 표시 검증"
+        ],
+        "remaining": [
+          "실제 휴대폰 문자 캡처·OCR·음성 출력 검증",
+          "Deep Agents의 원문 조회·개인화 판단과 연결",
+          "일반 문자 오탐·새로운 사기 문구 누락 평가"
+        ],
+        "backend_test": false,
+        "ready_scope": "문자 원문 확인·분류·주의 문구 표시·듣기·기기 내 저장/분류 보기"
+      },
+      {
+        "id": "appliance",
+        "title": "가전 해결",
+        "status": "planned",
+        "state": "planned",
+        "feasibility": "모델·매뉴얼 한정 가능",
+        "description": "정확한 모델과 매뉴얼을 읽은 뒤 안내 또는 AS 초안을 준비합니다.",
+        "done": [
+          "가전 기록 구획·합성 시나리오"
+        ],
+        "remaining": [
+          "실제 모델별 매뉴얼 근거 확보",
+          "기기 사진→오류 확인→안내 완주"
+        ],
+        "backend_test": false,
+        "ready_scope": ""
+      },
+      {
+        "id": "mobility",
+        "title": "이동·주문 코치",
+        "status": "pending",
+        "state": "in_progress",
+        "feasibility": "기본 경로 가능 · 실시간 별도",
+        "description": "현재는 위치 동의·지도 연결을 제공하고 실시간 코치는 계획 단계입니다.",
+        "done": [
+          "목적지 입력·재확인·지도 링크 검증",
+          "위치 공유 설명·GPS 조회 코드"
+        ],
+        "remaining": [
+          "실제 휴대폰 GPS·지도 앱 검증",
+          "실시간 버스·키오스크 화면 변경 대응"
+        ],
+        "backend_test": false,
+        "ready_scope": ""
+      },
+      {
+        "id": "support",
+        "title": "맞춤 지원 찾기",
+        "status": "pending",
+        "state": "in_progress",
+        "feasibility": "공식 자료 범위 한정 가능",
+        "description": "공식 사이트 연결과 문의 초안이 있으며 자동 자격 판정은 없습니다.",
+        "done": [
+          "정부24·복지로 연결",
+          "개인 정보 기반 문의 문장"
+        ],
+        "remaining": [
+          "공식 공고 수집·출처 날짜 검증",
+          "조건 비교·모집 종료 처리"
+        ],
+        "backend_test": false,
+        "ready_scope": ""
+      },
+      {
+        "id": "guardian",
+        "title": "보호자 연결·상황 인계",
+        "status": "planned",
+        "state": "in_progress",
+        "feasibility": "로컬 2역할 MVP 가능",
+        "description": "동의한 보호자에게 상황 카드를 보내고 확인·해결 상태를 돌려받을 계획입니다.",
+        "done": [],
+        "remaining": [
+          "실제 휴대폰·워치·알림 채널 확인 필요",
+          "보호자 연결·권한·공유 범위",
+          "상황 카드·확인/연락 예정/해결 상태",
+          "실제 기기 간 저장·알림·전달 확인"
+        ],
+        "backend_test": false,
+        "ready_scope": ""
+      },
+      {
+        "id": "watch",
+        "title": "워치·안심 구역",
+        "status": "planned",
+        "state": "in_progress",
+        "feasibility": "기기·네이티브 연동 필요",
+        "description": "심박 관련 기기 이벤트·위치·배터리 정보를 돌봄 확인에 활용할 계획입니다.",
+        "done": [],
+        "remaining": [
+          "기기 모델 확인 전 원격 센서 읽기 불가",
+          "기기 선택·센서 접근 권한",
+          "네이티브 연동·백그라운드 수집",
+          "안심 구역·오차·배터리·미갱신 처리",
+          "동의한 보호자 알림·수신 확인"
+        ],
+        "backend_test": false,
+        "ready_scope": ""
+      },
+      {
+        "id": "control",
+        "title": "승인·로그·안전 경계",
+        "status": "backend",
+        "state": "in_progress",
+        "feasibility": "로컬 MVP 가능",
+        "description": "승인 전 실제 외부 행동을 하지 않으며 기록과 중복을 확인합니다.",
+        "done": [
+          "승인·거절·취소·만료·내용 해시 검사",
+          "기억 변경 승인·후보 버전 검사",
+          "로컬 실행·검색 근거 로그"
+        ],
+        "remaining": [
+          "실제 발송·등록 연동은 미구현",
+          "다중 사용자 인증·복구·운영 보안"
+        ],
+        "backend_test": true,
+        "ready_scope": ""
+      },
+      {
+        "id": "care_alerts",
+        "title": "건강·안심 구역 알림 규칙",
+        "status": "backend",
+        "state": "in_progress",
+        "feasibility": "규칙 MVP 가능 · 실제 기기·전달 연결 필요",
+        "description": "기기 건강 알림과 안심 구역 이탈 조건을 모델과 독립적으로 처리합니다. 현재는 로컬 대기열까지만 구현했습니다.",
+        "done": [
+          "사전 동의·등록 기기·수신자 조건 검사",
+          "GPS 오차·경계·체류시간·복수 측정·중복 처리",
+          "오래된 데이터와 단일 심박값을 정상/질병으로 판정하지 않음",
+          "기기 이벤트·SOS 로컬 대기열 처리 테스트"
+        ],
+        "remaining": [
+          "실제 워치/휴대폰 센서 브리지",
+          "보호자 연결·알림 전송·수신 확인",
+          "설정 승인 UI·백그라운드 및 배터리 실기기 검증"
+        ],
+        "backend_test": true,
+        "ready_scope": ""
+      }
+    ],
+    "overview": {
+      "headline": "물어봐요 · 개인 맞춤 생활·돌봄 시스템",
+      "subtitle": "입력 → 판단 → 생활 기능 → 기억·통제 → 어르신·보호자",
+      "outcome": "어르신 확인 → 필요한 도움·근거 제공 → 승인된 행동 → 결과·해결 기록",
+      "feasibility": "현재 웹·Python 구조로 로컬 MVP는 실현 가능합니다. 전체 돌봄 서비스를 12/21까지 실제 기기와 상시 알림까지 완성하는 범위는 줄여야 합니다.",
+      "priorities": [
+        "1. 기억 주머니·생활 방패를 기존 입력과 연결",
+        "2. 실제 구독 모델로 읽기→판단→결과 검증",
+        "3. 보호자 상황 카드의 로컬 승인·확인 시연",
+        "4. 워치·상시 위치·실제 알림은 다음 기기 연동 단계"
+      ],
+      "limits": [
+        "심박·위치만으로 건강 상태나 사고를 확정하지 않습니다.",
+        "긴급 전달 경로는 생성형 AI의 응답·구독 한도에 의존하지 않게 별도 설계해야 합니다.",
+        "기존 구독 계정을 불특정 다수의 공개 서비스에 그대로 노출하지 않습니다.",
+        "실제 알림 수신이 확인되기 전에는 전송 완료·보호자 확인 완료로 표시하지 않습니다."
+      ],
+      "layers": [
+        {
+          "title": "생활 속 입력",
+          "subtitle": "생활 입력은 통합 판단으로 · 안전 이벤트는 독립 알림 규칙으로",
+          "kind": "input",
+          "items": [
+            "reading",
+            "chat",
+            "voice",
+            "watch"
+          ]
+        },
+        {
+          "title": "건강·위치 안전 이벤트 경로",
+          "subtitle": "생성형 AI의 응답이나 구독 한도와 독립 · 센서·실제 보호자 전달은 연결 대기",
+          "kind": "safety",
+          "items": [
+            "care_alerts",
+            "guardian"
+          ]
+        },
+        {
+          "title": "통합 판단 중심",
+          "subtitle": "사용자·원문·이력을 읽고 개입 / 확인 / 침묵을 결정",
+          "kind": "brain",
+          "items": [
+            "agent"
+          ]
+        },
+        {
+          "title": "생활 기능",
+          "subtitle": "필요한 도구를 골라 바로 쓸 결과물로 연결",
+          "kind": "skills",
+          "items": [
+            "shield",
+            "health",
+            "appliance",
+            "mobility",
+            "support"
+          ]
+        },
+        {
+          "title": "기억·근거·통제 중심",
+          "subtitle": "개인화 기억 + 원문 출처 + 승인·거절·취소 기록",
+          "kind": "memory",
+          "items": [
+            "memory",
+            "control"
+          ]
+        },
+        {
+          "title": "도움이 이어지는 두 화면",
+          "subtitle": "어르신의 기존 큰 버튼 화면을 유지하고 보호자 연결은 별도 확장",
+          "kind": "people",
+          "items": [
+            "reading",
+            "guardian"
+          ]
+        }
+      ]
+    },
+    "views": [
+      {
+        "id": "screens",
+        "label": "어르신 화면 흐름",
+        "width": 1440,
+        "height": 1170,
+        "note": "현재 화면 기준 · 사진 종류를 고른 뒤 촬영/사진 선택",
+        "edges": [
+          [
+            "start",
+            "first"
+          ],
+          [
+            "first",
+            "setup",
+            "처음"
+          ],
+          [
+            "first",
+            "home",
+            "재방문"
+          ],
+          [
+            "setup",
+            "home"
+          ],
+          [
+            "home",
+            "voice"
+          ],
+          [
+            "home",
+            "photo"
+          ],
+          [
+            "home",
+            "history"
+          ],
+          [
+            "home",
+            "emergency"
+          ],
+          [
+            "home",
+            "more"
+          ],
+          [
+            "home",
+            "account"
+          ],
+          [
+            "voice",
+            "voice2"
+          ],
+          [
+            "photo",
+            "photo2"
+          ],
+          [
+            "history",
+            "saved"
+          ],
+          [
+            "emergency",
+            "confirm"
+          ],
+          [
+            "more",
+            "chat"
+          ],
+          [
+            "more",
+            "map"
+          ],
+          [
+            "more",
+            "support"
+          ],
+          [
+            "account",
+            "profile"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "label": "물어봐요 시작",
+            "x": 30,
+            "y": 370,
+            "status": "basic",
+            "description": "기존 홈과 첫 사용 안내를 유지합니다."
+          },
+          {
+            "id": "first",
+            "label": "처음 사용인가요?",
+            "x": 300,
+            "y": 370,
+            "status": "basic",
+            "description": "이 브라우저의 설정 완료 여부로 시작 화면을 고릅니다."
+          },
+          {
+            "id": "setup",
+            "label": "큰 버튼·음성 초기 설정",
+            "x": 570,
+            "y": 100,
+            "status": "pending",
+            "description": "초기 설정 흐름은 구현되어 있으나 실제 휴대폰 마이크 문제가 남아 있습니다."
+          },
+          {
+            "id": "home",
+            "label": "기존 홈 화면",
+            "x": 570,
+            "y": 370,
+            "status": "basic",
+            "description": "로고, 큰 음성 버튼, 사진·이어서 하기·긴급전화 가로 배치를 유지합니다."
+          },
+          {
+            "id": "voice",
+            "label": "🎤 큰 말하기 버튼",
+            "x": 860,
+            "y": 20,
+            "status": "pending",
+            "description": "한 번 시작·한 번 종료 로직 구현. 실제 iPhone 음성 인식은 미해결입니다."
+          },
+          {
+            "id": "photo",
+            "label": "📷 사진으로 물어봐요",
+            "x": 860,
+            "y": 165,
+            "status": "basic",
+            "description": "종류 선택 후 카메라/사진을 고르고 OCR 원문을 확인합니다."
+          },
+          {
+            "id": "history",
+            "label": "🕘 이어서 하기",
+            "x": 860,
+            "y": 310,
+            "status": "basic",
+            "description": "명시적으로 저장한 글과 기존 체험 진행 상태를 다시 엽니다."
+          },
+          {
+            "id": "emergency",
+            "label": "☎ 긴급전화",
+            "x": 860,
+            "y": 455,
+            "status": "basic",
+            "description": "번호 선택·별도 확인 후 전화 기능 연결. 실제 긴급 발신을 테스트하지 않습니다."
+          },
+          {
+            "id": "more",
+            "label": "다른 도움 보기",
+            "x": 860,
+            "y": 600,
+            "status": "basic",
+            "description": "기존의 접힌 메뉴를 펼칩니다."
+          },
+          {
+            "id": "account",
+            "label": "👤 내 정보",
+            "x": 860,
+            "y": 1035,
+            "status": "basic",
+            "description": "지역·연령대·관심사 저장 동의와 삭제. 기기 간 계정 동기화는 없습니다."
+          },
+          {
+            "id": "voice2",
+            "label": "시작 → 다시 눌러 종료",
+            "x": 1160,
+            "y": 20,
+            "status": "pending",
+            "description": "듣기 상태·취소·권한 오류 안내. 기기 검증이 필요합니다."
+          },
+          {
+            "id": "photo2",
+            "label": "종류 선택 → 촬영·선택",
+            "x": 1160,
+            "y": 165,
+            "status": "basic",
+            "description": "약봉투·계약서·책/안내문·주변. 일반 사물 이해와 약 병용 판정은 미연결입니다."
+          },
+          {
+            "id": "saved",
+            "label": "저장한 글 · 진행하던 일",
+            "x": 1160,
+            "y": 310,
+            "status": "basic",
+            "description": "localStorage에 저장한 글을 확인하고 소리로 읽거나 삭제할 수 있습니다."
+          },
+          {
+            "id": "confirm",
+            "label": "번호 선택 → 별도 확인",
+            "x": 1160,
+            "y": 455,
+            "status": "basic",
+            "description": "빠른 오조작을 막고, 명시적인 전화 링크를 제공합니다."
+          },
+          {
+            "id": "chat",
+            "label": "💬 도우미와 대화하기",
+            "x": 1160,
+            "y": 600,
+            "status": "basic",
+            "description": "말풍선·첨부·읽기 도구 연결. 자유 대화 AI는 아직 미연결입니다."
+          },
+          {
+            "id": "map",
+            "label": "🗺 길찾기 · 내 위치",
+            "x": 1160,
+            "y": 745,
+            "status": "pending",
+            "description": "기기 위치 동의와 지도 링크 구현. 실제 GPS·지도 앱은 추가 확인이 필요합니다."
+          },
+          {
+            "id": "support",
+            "label": "🎁 나에게 맞는 지원 찾기",
+            "x": 1160,
+            "y": 890,
+            "status": "pending",
+            "description": "공식 사이트 연결·문의 초안. 공식 공고 자동 조회·자격 판단은 미연결입니다."
+          },
+          {
+            "id": "profile",
+            "label": "지역·선호 · 기억 관리 연결",
+            "x": 1160,
+            "y": 1035,
+            "status": "pending",
+            "description": "기존 프로필 관리 유지. 기억 주머니의 확인·수정 카드를 연결하는 UI는 다음 단계입니다."
+          }
+        ]
+      },
+      {
+        "id": "features",
+        "label": "전체 기능·판단",
+        "width": 1470,
+        "height": 1170,
+        "note": "기본 구현과 계획을 구분 · 실제 AI 판단 연결은 대기",
+        "edges": [
+          [
+            "input",
+            "gate"
+          ],
+          [
+            "gate",
+            "deep"
+          ],
+          [
+            "model",
+            "deep"
+          ],
+          [
+            "memory",
+            "deep"
+          ],
+          [
+            "deep",
+            "shield"
+          ],
+          [
+            "deep",
+            "health"
+          ],
+          [
+            "deep",
+            "appliance"
+          ],
+          [
+            "deep",
+            "mobility"
+          ],
+          [
+            "deep",
+            "reading"
+          ],
+          [
+            "deep",
+            "guardian"
+          ],
+          [
+            "deep",
+            "watch"
+          ],
+          [
+            "reading",
+            "result"
+          ],
+          [
+            "result",
+            "approval"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "input",
+            "label": "음성 · 사진 · 대화 · 파일",
+            "x": 30,
+            "y": 520,
+            "status": "basic",
+            "description": "기존 입력 화면과 무료 도구를 보존합니다."
+          },
+          {
+            "id": "gate",
+            "label": "품질·중복·근거 확인",
+            "x": 310,
+            "y": 520,
+            "status": "backend",
+            "description": "흐림·중복·읽지 않은 근거를 검사하는 Python 경계입니다."
+          },
+          {
+            "id": "deep",
+            "label": "통합 Deep Agent",
+            "x": 600,
+            "y": 520,
+            "status": "pending",
+            "description": "패키지·그래프 구성·도구 연결을 준비했습니다. 구독 모델과 실제 판단 연결은 미검증입니다."
+          },
+          {
+            "id": "model",
+            "label": "구독 기반 Codex 연결",
+            "x": 600,
+            "y": 180,
+            "status": "pending",
+            "description": "구독 로그인과 CLI 설치를 확인했습니다. 모델 어댑터 구현/실행 검증은 남아 있습니다."
+          },
+          {
+            "id": "shield",
+            "label": "생활방패 · 문자 정리",
+            "x": 900,
+            "y": 20,
+            "status": "basic",
+            "description": "붙여넣거나 캡처한 문자를 광고·생활 안내·개인 연락·기타로 임시 분류하고, 설치·인증정보·송금 요구와 외부 주소 등 확인할 문구를 표시합니다."
+          },
+          {
+            "id": "health",
+            "label": "💊 건강 동행",
+            "x": 900,
+            "y": 165,
+            "status": "planned",
+            "description": "약봉투 문구 읽기는 있습니다. 증상 이력·진료 요약·가족 공유의 통합은 계획 단계입니다."
+          },
+          {
+            "id": "appliance",
+            "label": "🏠 가전 해결",
+            "x": 900,
+            "y": 310,
+            "status": "planned",
+            "description": "모델·매뉴얼·수리 이력에 근거한 판단. 합성 시나리오 준비 단계입니다."
+          },
+          {
+            "id": "mobility",
+            "label": "🚌 이동·주문 코치",
+            "x": 900,
+            "y": 600,
+            "status": "planned",
+            "description": "기본 지도 연결이 있습니다. 실시간 버스/키오스크 코치는 계획 단계입니다."
+          },
+          {
+            "id": "reading",
+            "label": "📖 문서·글 읽기",
+            "x": 900,
+            "y": 745,
+            "status": "basic",
+            "description": "OCR·원문 확인·키워드 형광펜·음성 버튼·저장. 법적 판정은 하지 않습니다."
+          },
+          {
+            "id": "guardian",
+            "label": "👪 가족에게 이어주기",
+            "x": 900,
+            "y": 890,
+            "status": "planned",
+            "description": "어르신 확인 후 상황 카드 전달·보호자 확인/해결 상태를 돌려주는 기능입니다."
+          },
+          {
+            "id": "watch",
+            "label": "⌚ 워치·안심 구역",
+            "x": 900,
+            "y": 1035,
+            "status": "planned",
+            "description": "위치·건강 신호·기기 상태를 확인하는 미래 확장. 아직 장치 연동 없음."
+          },
+          {
+            "id": "memory",
+            "label": "개인화 기억 주머니",
+            "x": 600,
+            "y": 1035,
+            "status": "backend",
+            "description": "확인된 기록 저장·일상어/날짜 검색·되묻기·출처 로그·승인 변경 테스트."
+          },
+          {
+            "id": "result",
+            "label": "결과 · 초안 · 침묵",
+            "x": 1210,
+            "y": 455,
+            "status": "backend",
+            "description": "조회 결과와 비교값을 검증하고, 외부 행동은 초안을 승인 경계로 넘깁니다."
+          },
+          {
+            "id": "approval",
+            "label": "사용자 승인·거절·취소",
+            "x": 1210,
+            "y": 745,
+            "status": "backend",
+            "description": "현재 외부 행동 실행은 로컬 모의 상태입니다. 실제 발송·일정 등록은 없습니다."
+          }
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "기억 주머니",
+        "width": 1470,
+        "height": 920,
+        "note": "기억 주머니 A/B/C 재생 확인 · 구독 LLM 추론 검증과 구분",
+        "edges": [
+          [
+            "query",
+            "search"
+          ],
+          [
+            "search",
+            "none"
+          ],
+          [
+            "search",
+            "ambiguous"
+          ],
+          [
+            "search",
+            "single"
+          ],
+          [
+            "search",
+            "blur"
+          ],
+          [
+            "ambiguous",
+            "ask"
+          ],
+          [
+            "single",
+            "speak"
+          ],
+          [
+            "ask",
+            "speak"
+          ],
+          [
+            "save",
+            "preview"
+          ],
+          [
+            "preview",
+            "human"
+          ],
+          [
+            "human",
+            "db"
+          ],
+          [
+            "db",
+            "audit"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "query",
+            "label": "“그저께 받은 노란 약…”",
+            "x": 30,
+            "y": 340,
+            "status": "backend",
+            "description": "모호한 질문은 모델의 상식 답변 전에 검색합니다."
+          },
+          {
+            "id": "search",
+            "label": "날짜·일상어 검색",
+            "x": 310,
+            "y": 340,
+            "status": "backend",
+            "description": "KST 상대 날짜·색상·모양·장소·종류 단서를 사용자별 기록에서 조회."
+          },
+          {
+            "id": "none",
+            "label": "기록 없음 → 촬영 요청",
+            "x": 600,
+            "y": 30,
+            "status": "backend",
+            "description": "관련 기록을 만들어내지 않습니다."
+          },
+          {
+            "id": "ambiguous",
+            "label": "여러 후보·날짜 차이 → 확인",
+            "x": 600,
+            "y": 190,
+            "status": "backend",
+            "description": "하루 차이도 자동 보정하지 않고, 후보와 날짜를 보여줍니다."
+          },
+          {
+            "id": "single",
+            "label": "단일 기록 → 출처 안내",
+            "x": 600,
+            "y": 350,
+            "status": "backend",
+            "description": "원문과 주의사항 조회. 현재 약 복용 가능 여부를 확정하지 않습니다."
+          },
+          {
+            "id": "blur",
+            "label": "흐린 기록 → 재촬영",
+            "x": 600,
+            "y": 510,
+            "status": "backend",
+            "description": "확인 불가한 글자를 추측하지 않습니다."
+          },
+          {
+            "id": "ask",
+            "label": "사용자 후보 선택·확인",
+            "x": 910,
+            "y": 190,
+            "status": "backend",
+            "description": "후보 ID·사용자·버전·유효시간을 확인합니다."
+          },
+          {
+            "id": "speak",
+            "label": "짧은 설명·근거 날짜·출처",
+            "x": 1210,
+            "y": 350,
+            "status": "backend",
+            "description": "기억 조회 응답은 구현했습니다. 기존 대화/음성 화면 연결은 별도입니다."
+          },
+          {
+            "id": "save",
+            "label": "사진 OCR · 문서 · 메모",
+            "x": 30,
+            "y": 770,
+            "status": "basic",
+            "description": "사진 자체의 색상 인식이 아니라 기존 OCR 텍스트와 확인 태그를 이용합니다."
+          },
+          {
+            "id": "preview",
+            "label": "저장·수정·삭제 미리보기",
+            "x": 310,
+            "y": 770,
+            "status": "backend",
+            "description": "확인 전에는 저장 후보가 검색에 나타나지 않습니다."
+          },
+          {
+            "id": "human",
+            "label": "사용자 승인 / 거절 / 취소",
+            "x": 600,
+            "y": 770,
+            "status": "backend",
+            "description": "승인 함수는 모델 도구로 노출하지 않습니다."
+          },
+          {
+            "id": "db",
+            "label": "사용자별 SQLite 기억",
+            "x": 910,
+            "y": 770,
+            "status": "backend",
+            "description": "확인된 원문·키워드·날짜·주의사항·버전 저장. DB 기본 암호화는 없습니다."
+          },
+          {
+            "id": "audit",
+            "label": "검색·출처·변경 기록",
+            "x": 1210,
+            "y": 770,
+            "status": "backend",
+            "description": "합성 A/B/C 재생과 테스트 모델을 사용한 실제 Deep Agents 도구 호출 검증."
+          }
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "passed": 42,
+    "checked_at": "2026-12-12T03:09:50.970330+00:00",
+    "scope": "Python 로컬 테스트·스크립트 모델 그래프·모의 기기 이벤트. 실제 구독 추론·휴대폰·워치·메시지 수신은 미검증.",
+    "fresh": true
+  },
+  "changes": [],
+  "file_count": 21,
+  "public_snapshot": true,
+  "signature": "e046b7fb6cb0a9de7f1b0b733f2412b321448ad57f994d729aad75958d21b075",
+  "checked_at": "2026-12-12T03:21:37.117859+00:00",
+  "poll_seconds": 30
+}
