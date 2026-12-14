@@ -35,7 +35,7 @@
         "status": "basic",
         "state": "in_progress",
         "feasibility": "MVP 가능",
-        "description": "기존 글·사진·파일 대화와 OCR 원문 확인을 유지합니다. 내 컴퓨터의 로컬 웹에서 이번 질문/원문을 미리 보고 일회 동의 후 구독 AI에 보내는 경로를 추가했습니다. 휴대폰/공개 웹 AI 서버 연결은 미구현입니다.",
+        "description": "기존 글·사진·파일 대화와 홈을 보존했다. 로컬 웹의 구독 AI는 실제 데스크톱 검증을 유지하며, Android 앱 안 구독 AI 시험 연결부를 추가·APK 빌드했다. 실제 폰 로그인/응답은 아직 미검증이다.",
         "done": [
           "글·사진·파일 대화 UI와 각 답변 듣기·소리 정지 버튼",
           "첨부 원문 확인·수정·취소와 읽기 실패 시 설명 중단 자동 테스트",
@@ -46,7 +46,8 @@
           "합성 안내문 동의 API → 실제 Deep Agents/공식 CLI 답변 HTTP 200, 재사용 HTTP 409 확인",
           "실제 데스크톱 브라우저에서 미리보기·전송 거절·미설정 중단·대화 복귀 확인; 모델 성공은 별도 API 경로 검증",
           "외부 origin/비-loopback 요청 차단, 유료 API·자동 재시도·실제 발송 없음",
-          "합성 자료로 실제 브라우저→동의→실제 모델 답변까지 확인, 실기기 Chrome USB 경로는 설치 도구/절차만 준비"
+          "합성 자료로 실제 브라우저→동의→실제 모델 답변까지 확인, 실기기 Chrome USB 경로는 설치 도구/절차만 준비",
+          "앱 대화의 기존 AI 버튼에서 구독 로그인→이번 원문 native 확인→JS Deep Agents 경로를 추가. 홈 배치 변경 없음; 실기기 미검증"
         ],
         "remaining": [
           "휴대폰 연결·로그인/사용자 분리·기기 간 보안 연결",
@@ -88,8 +89,8 @@
         "title": "통합 Deep Agent",
         "status": "pending",
         "state": "in_progress",
-        "feasibility": "실제 합성 연속 재생 통과 · 개인 자료·운영 연결은 추가 작업",
-        "description": "기존 실제 합성 모델 판단 6건에 더해, 질문/원문 동의 API에서 실제 구독 AI 응답 1건을 확인했습니다. 일반 이벤트는 여전히 자동 전송을 차단하며 전용 RAM 스냅샷만 일회 승인으로 허용합니다.",
+        "feasibility": "직접 구독 응답 실제 확인 · JS 그래프/Android APK 구현 · 실기기 종단 검증 필요",
+        "description": "맥의 기존 Python/공식 CLI 실제 합성 검증을 유지한다. 새 공식 직접 구독 OAuth·합성 응답은 맥에서 성공했다. 폰용 공식 JS Deep Agents 그래프·native 로그인/전송 경계를 구현하고 APK 빌드했으나 실제 폰 모델 응답은 미검증이다.",
         "done": [
           "Deep Agents 설치·그래프 구성 및 읽기·기억 도구",
           "스크립트 모델로 실제 Deep Agents 그래프 검색 호출 확인",
@@ -105,13 +106,18 @@
           "일반 개인 DB에는 승인 스냅샷 예외 사용 불가, 승인 데이터 변경 및 알 수 없는 출력 링크 거부 검사",
           "실제 데스크톱 브라우저에서 합성 질문 → 전송 동의 → 실제 구독 AI → 답변 화면 전체 경로 확인",
           "전용 테스트 서버의 release 일치·구독 로그인·기존 개인 DB 분리 확인. 폰 USB reverse는 모의 검사만 완료",
-          "직접 구독 OAuth 일회 검증 도구·위조/거절/권한/재사용 모의 검사 11건 통과. 실제 브라우저 공식 연결 동의 화면 도달; 동의·추론은 미완료"
+          "직접 구독 OAuth 일회 검증 도구·위조/거절/권한/재사용 모의 검사 11건 통과. 실제 브라우저 공식 연결 동의 화면 도달; 동의·추론은 미완료",
+          "공식 직접 구독 OAuth 신원·scope·계정 모델 조회·합성 응답 완료 실제 확인. 별도 API 키·결제 없음; MIME 차이로 중단한 두 시도 뒤 세 번째 검증 성공",
+          "사용자 승인 후 JS판 Deep Agents 1.17.3 추가. 실제 그래프 원문/기준/기억 범위 조회→결과를 Chrome에서 모의 모델로 확인",
+          "모바일 그래프/원문 불변/취소·늦은 응답/숫자·링크·금지 행동 등 자동 검사 18건, OAuth 보안 모의 검사 14건 통과",
+          "Android 공식 OAuth 브라우저 로그인·JWT/direct scope 검증·계정 모델·RAM 토큰·확인 원문 대조·일회 작업·최대 4왕복/120초·기기 연결 해제 코드 및 APK 빌드. 실제 로그인/응답은 미검증"
         ],
         "remaining": [
           "과거 시간 초과 원인은 미확정; 장시간·한도·정확성·복구 검증",
           "선택 기억 전송 동의·다중 사용자·휴대폰 보안 연결",
-          "공식 직접 구독 사용 동의·토큰 교환·합성 추론 실측 (현재 동의 화면까지)",
-          "맥 없는 Android Deep Agents 실행 환경·종속성·배터리·보안 검증; 폰 단독 AI 미완료"
+          "A16의 실제 OAuth callback·WebView·TLS·모델 JSON 계획·취소/만료/연결 해제·Mac 서버 없이 새 응답 실측",
+          "JS 그래프+실제 구독 모델 같은 경로의 종단 검증, 개인화 기억/이벤트/승인 Python 기능의 모바일 통합은 미완료",
+          "폰 전력·성능·장시간/한도·다중 사용자·기기 간 보안·상용/원격 배포 조건 확인"
         ],
         "backend_test": true,
         "ready_scope": ""
@@ -641,7 +647,7 @@
             "x": 1160,
             "y": 600,
             "status": "basic",
-            "description": "기존 글·사진·파일 대화와 OCR 원문 확인을 유지합니다. 내 컴퓨터의 로컬 웹에서 이번 질문/원문을 미리 보고 일회 동의 후 구독 AI에 보내는 경로를 추가했습니다. 휴대폰/공개 웹 AI 서버 연결은 미구현입니다."
+            "description": "기존 글·사진·파일 대화와 홈을 보존했다. 로컬 웹의 구독 AI는 실제 데스크톱 검증을 유지하며, Android 앱 안 구독 AI 시험 연결부를 추가·APK 빌드했다. 실제 폰 로그인/응답은 아직 미검증이다."
           },
           {
             "id": "map",
@@ -748,7 +754,7 @@
             "x": 600,
             "y": 520,
             "status": "pending",
-            "description": "공식 CLI 자체 어댑터·Deep Agents 실제 합성 안내 1건 확인. 다음 정상 문자 응답 시간 초과, 연속 처리·화면 연결 미완료."
+            "description": "맥의 기존 Python/공식 CLI 실제 합성 검증을 유지한다. 새 공식 직접 구독 OAuth·합성 응답은 맥에서 성공했다. 폰용 공식 JS Deep Agents 그래프·native 로그인/전송 경계를 구현하고 APK 빌드했으나 실제 폰 모델 응답은 미검증이다."
           },
           {
             "id": "model",
@@ -756,7 +762,7 @@
             "x": 600,
             "y": 180,
             "status": "pending",
-            "description": "공식 CLI 자체 어댑터·Deep Agents 실제 합성 안내 1건 확인. 다음 정상 문자 응답 시간 초과, 연속 처리·화면 연결 미완료."
+            "description": "맥의 기존 Python/공식 CLI 실제 합성 검증을 유지한다. 새 공식 직접 구독 OAuth·합성 응답은 맥에서 성공했다. 폰용 공식 JS Deep Agents 그래프·native 로그인/전송 경계를 구현하고 APK 빌드했으나 실제 폰 모델 응답은 미검증이다."
           },
           {
             "id": "shield",
@@ -1281,7 +1287,7 @@
         "label": "맥 없는 구독 AI 검증",
         "width": 1200,
         "height": 700,
-        "note": "동의 화면 도달은 실제 추론/폰 단독 지원 완료를 뜻하지 않음",
+        "note": "직접 구독 실제 응답은 맥에서 성공. JS 그래프는 Chrome/모의 모델, Android 앱은 빌드까지. A16 단독 AI는 실기기 검증 전.",
         "edges": [
           [
             "official",
@@ -1315,43 +1321,43 @@
           },
           {
             "id": "probe",
-            "label": "로그인 검증 도구 · 검사 11건",
+            "label": "OAuth 보안 검사 14건",
             "x": 330,
             "y": 80,
             "status": "basic",
-            "description": "PKCE/state/nonce·서명/권한·거절/재사용 검사. 자동 검사는 모의 네트워크."
+            "description": "위조/권한/거절/재사용·완료 형식 검사. 자동 검사는 모의 네트워크."
           },
           {
             "id": "consent",
-            "label": "공식 동의 화면 도달",
+            "label": "공식 동의·신원·구독 scope",
             "x": 630,
             "y": 80,
-            "status": "pending",
-            "description": "실제 Chrome 계정 선택 후 연결 화면 관찰. 사용자 동의·권한/추론 미확인."
+            "status": "basic",
+            "description": "실제 계정 동의·서명·nonce·audience·만료·direct 구독 권한 확인. 계정 정보 비공개."
           },
           {
             "id": "infer",
-            "label": "직접 구독 합성 응답 확인",
+            "label": "직접 구독 합성 응답 성공",
             "x": 930,
             "y": 80,
-            "status": "planned",
-            "description": "권한 검증 뒤 고정 합성 문장 한 건. 기존 CLI 성공과 별도."
+            "status": "basic",
+            "description": "맥에서 공식 Responses 완료 이벤트·본문 확인. 별도 API 키·결제 없음. Android 성공과 구분."
           },
           {
             "id": "android",
-            "label": "폰 단독 Deep Agents 실행",
+            "label": "JS Deep Agents + native APK",
             "x": 330,
             "y": 400,
-            "status": "planned",
-            "description": "Android Python 실행 환경·종속성 검증 필요. 현재 미구현."
+            "status": "pending",
+            "description": "기존 화면 유지·그래프/동의/취소 등 검사 18건·Chrome 모의 그래프 실행·APK 빌드. 실제 폰 모델 응답 미검증."
           },
           {
             "id": "phone",
-            "label": "A16 + Watch5 Pro 실기기",
+            "label": "A16 단독 AI · 워치 실측 대기",
             "x": 630,
             "y": 400,
-            "status": "planned",
-            "description": "기존 UI·SMS·센서 연결 재사용. 맥 없이 AI까지 실제 시험은 아직."
+            "status": "pending",
+            "description": "맥 서버/케이블 없이 새 AI 답변·워치 수신은 각각 실제 확인 필요. 관찰표/고정 APK 준비."
           }
         ]
       }
@@ -1366,7 +1372,7 @@
   "changes": [],
   "file_count": 31,
   "public_snapshot": true,
-  "signature": "28add88821657b20a16c013e0cae9d8c6b939e8e5bd100aa546e29a623c5054c",
-  "checked_at": "2026-12-14T11:26:29.966943+00:00",
+  "signature": "3f0e8741999839fe4d7fd47404ebed4f5076e7c7d6cc28938fb5c97788e58e06",
+  "checked_at": "2026-12-14T11:54:53.704231+00:00",
   "poll_seconds": 30
 }
