@@ -104,11 +104,14 @@
           "합성 안내문의 준비물 질문으로 미리보기 무호출 → 동의 후 실제 응답 약 19초 → 동의 재사용 거부 확인 (한 사례)",
           "일반 개인 DB에는 승인 스냅샷 예외 사용 불가, 승인 데이터 변경 및 알 수 없는 출력 링크 거부 검사",
           "실제 데스크톱 브라우저에서 합성 질문 → 전송 동의 → 실제 구독 AI → 답변 화면 전체 경로 확인",
-          "전용 테스트 서버의 release 일치·구독 로그인·기존 개인 DB 분리 확인. 폰 USB reverse는 모의 검사만 완료"
+          "전용 테스트 서버의 release 일치·구독 로그인·기존 개인 DB 분리 확인. 폰 USB reverse는 모의 검사만 완료",
+          "직접 구독 OAuth 일회 검증 도구·위조/거절/권한/재사용 모의 검사 11건 통과. 실제 브라우저 공식 연결 동의 화면 도달; 동의·추론은 미완료"
         ],
         "remaining": [
           "과거 시간 초과 원인은 미확정; 장시간·한도·정확성·복구 검증",
-          "선택 기억 전송 동의·다중 사용자·휴대폰 보안 연결"
+          "선택 기억 전송 동의·다중 사용자·휴대폰 보안 연결",
+          "공식 직접 구독 사용 동의·토큰 교환·합성 추론 실측 (현재 동의 화면까지)",
+          "맥 없는 Android Deep Agents 실행 환경·종속성·배터리·보안 검증; 폰 단독 AI 미완료"
         ],
         "backend_test": true,
         "ready_scope": ""
@@ -1272,6 +1275,85 @@
             "description": "정해진 사례/메모 코드만 기록. 문자 본문·심박수·연락처·페어링 코드·전체 로그 공개 안 함."
           }
         ]
+      },
+      {
+        "id": "subscription-direct",
+        "label": "맥 없는 구독 AI 검증",
+        "width": 1200,
+        "height": 700,
+        "note": "동의 화면 도달은 실제 추론/폰 단독 지원 완료를 뜻하지 않음",
+        "edges": [
+          [
+            "official",
+            "probe"
+          ],
+          [
+            "probe",
+            "consent"
+          ],
+          [
+            "consent",
+            "infer"
+          ],
+          [
+            "infer",
+            "android"
+          ],
+          [
+            "android",
+            "phone"
+          ]
+        ],
+        "nodes": [
+          {
+            "id": "official",
+            "label": "공식 구독 연결 문서 확인",
+            "x": 30,
+            "y": 80,
+            "status": "basic",
+            "description": "로컬·오픈소스 앱 직접 구독 사용 경로. 상용·원격 운영과 구분."
+          },
+          {
+            "id": "probe",
+            "label": "로그인 검증 도구 · 검사 11건",
+            "x": 330,
+            "y": 80,
+            "status": "basic",
+            "description": "PKCE/state/nonce·서명/권한·거절/재사용 검사. 자동 검사는 모의 네트워크."
+          },
+          {
+            "id": "consent",
+            "label": "공식 동의 화면 도달",
+            "x": 630,
+            "y": 80,
+            "status": "pending",
+            "description": "실제 Chrome 계정 선택 후 연결 화면 관찰. 사용자 동의·권한/추론 미확인."
+          },
+          {
+            "id": "infer",
+            "label": "직접 구독 합성 응답 확인",
+            "x": 930,
+            "y": 80,
+            "status": "planned",
+            "description": "권한 검증 뒤 고정 합성 문장 한 건. 기존 CLI 성공과 별도."
+          },
+          {
+            "id": "android",
+            "label": "폰 단독 Deep Agents 실행",
+            "x": 330,
+            "y": 400,
+            "status": "planned",
+            "description": "Android Python 실행 환경·종속성 검증 필요. 현재 미구현."
+          },
+          {
+            "id": "phone",
+            "label": "A16 + Watch5 Pro 실기기",
+            "x": 630,
+            "y": 400,
+            "status": "planned",
+            "description": "기존 UI·SMS·센서 연결 재사용. 맥 없이 AI까지 실제 시험은 아직."
+          }
+        ]
       }
     ]
   },
@@ -1284,7 +1366,7 @@
   "changes": [],
   "file_count": 31,
   "public_snapshot": true,
-  "signature": "4da5b99d16f5f201da4a3f96fc728e6158620dfb5aa63ecd6741e510711b433c",
-  "checked_at": "2026-12-14T10:54:05.728199+00:00",
+  "signature": "28add88821657b20a16c013e0cae9d8c6b939e8e5bd100aa546e29a623c5054c",
+  "checked_at": "2026-12-14T11:26:29.966943+00:00",
   "poll_seconds": 30
 }
