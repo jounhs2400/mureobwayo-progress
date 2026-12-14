@@ -90,7 +90,7 @@
         "status": "pending",
         "state": "in_progress",
         "feasibility": "직접 구독 응답 실제 확인 · JS 그래프/Android APK 구현 · 실기기 종단 검증 필요",
-        "description": "맥의 기존 Python/공식 CLI 실제 합성 검증을 유지한다. 새 공식 직접 구독 OAuth·합성 응답은 맥에서 성공했다. 폰용 공식 JS Deep Agents 그래프·native 로그인/전송 경계를 구현하고 APK 빌드했으나 실제 폰 모델 응답은 미검증이다.",
+        "description": "공식 직접 구독 응답과 JS Deep Agents 원문 조회→판단까지 Mac에서 실제 성공했다. Android 기존 화면에 JS 그래프·native 로그인/동의/취소를 연결하고 두 APK 빌드·검사를 마쳤다. 실제 A16 단독 로그인/응답·워치 수신은 아직 미검증이다.",
         "done": [
           "Deep Agents 설치·그래프 구성 및 읽기·기억 도구",
           "스크립트 모델로 실제 Deep Agents 그래프 검색 호출 확인",
@@ -110,13 +110,14 @@
           "공식 직접 구독 OAuth 신원·scope·계정 모델 조회·합성 응답 완료 실제 확인. 별도 API 키·결제 없음; MIME 차이로 중단한 두 시도 뒤 세 번째 검증 성공",
           "사용자 승인 후 JS판 Deep Agents 1.17.3 추가. 실제 그래프 원문/기준/기억 범위 조회→결과를 Chrome에서 모의 모델로 확인",
           "모바일 그래프/원문 불변/취소·늦은 응답/숫자·링크·금지 행동 등 자동 검사 18건, OAuth 보안 모의 검사 14건 통과",
-          "Android 공식 OAuth 브라우저 로그인·JWT/direct scope 검증·계정 모델·RAM 토큰·확인 원문 대조·일회 작업·최대 4왕복/120초·기기 연결 해제 코드 및 APK 빌드. 실제 로그인/응답은 미검증"
+          "Android 공식 OAuth 브라우저 로그인·JWT/direct scope 검증·계정 모델·RAM 토큰·확인 원문 대조·일회 작업·최대 4왕복/120초·기기 연결 해제 코드 및 APK 빌드. 실제 로그인/응답은 미검증",
+          "Mac Node에서 같은 JS Deep Agents + 공식 직접 구독 실제 모델: read_profile/read_source/read_memory/Decision, 2 모델 왕복·약 6.5초 성공. 합성 원문만·JS에 토큰 없음·Android 성공과 구분"
         ],
         "remaining": [
           "과거 시간 초과 원인은 미확정; 장시간·한도·정확성·복구 검증",
           "선택 기억 전송 동의·다중 사용자·휴대폰 보안 연결",
           "A16의 실제 OAuth callback·WebView·TLS·모델 JSON 계획·취소/만료/연결 해제·Mac 서버 없이 새 응답 실측",
-          "JS 그래프+실제 구독 모델 같은 경로의 종단 검증, 개인화 기억/이벤트/승인 Python 기능의 모바일 통합은 미완료",
+          "Chrome 번들/Android native 경로의 실제 모델 종단 검증, 개인화 기억/이벤트/승인 Python 기능의 모바일 통합은 미완료",
           "폰 전력·성능·장시간/한도·다중 사용자·기기 간 보안·상용/원격 배포 조건 확인"
         ],
         "backend_test": true,
@@ -754,7 +755,7 @@
             "x": 600,
             "y": 520,
             "status": "pending",
-            "description": "맥의 기존 Python/공식 CLI 실제 합성 검증을 유지한다. 새 공식 직접 구독 OAuth·합성 응답은 맥에서 성공했다. 폰용 공식 JS Deep Agents 그래프·native 로그인/전송 경계를 구현하고 APK 빌드했으나 실제 폰 모델 응답은 미검증이다."
+            "description": "공식 직접 구독 응답과 JS Deep Agents 원문 조회→판단까지 Mac에서 실제 성공했다. Android 기존 화면에 JS 그래프·native 로그인/동의/취소를 연결하고 두 APK 빌드·검사를 마쳤다. 실제 A16 단독 로그인/응답·워치 수신은 아직 미검증이다."
           },
           {
             "id": "model",
@@ -762,7 +763,7 @@
             "x": 600,
             "y": 180,
             "status": "pending",
-            "description": "맥의 기존 Python/공식 CLI 실제 합성 검증을 유지한다. 새 공식 직접 구독 OAuth·합성 응답은 맥에서 성공했다. 폰용 공식 JS Deep Agents 그래프·native 로그인/전송 경계를 구현하고 APK 빌드했으나 실제 폰 모델 응답은 미검증이다."
+            "description": "공식 직접 구독 응답과 JS Deep Agents 원문 조회→판단까지 Mac에서 실제 성공했다. Android 기존 화면에 JS 그래프·native 로그인/동의/취소를 연결하고 두 APK 빌드·검사를 마쳤다. 실제 A16 단독 로그인/응답·워치 수신은 아직 미검증이다."
           },
           {
             "id": "shield",
@@ -1337,11 +1338,11 @@
           },
           {
             "id": "infer",
-            "label": "직접 구독 합성 응답 성공",
+            "label": "직접 구독 + 실제 JS 그래프 성공",
             "x": 930,
             "y": 80,
             "status": "basic",
-            "description": "맥에서 공식 Responses 완료 이벤트·본문 확인. 별도 API 키·결제 없음. Android 성공과 구분."
+            "description": "Mac Node에서 실제 JS Deep Agents 조회→판단, 2왕복 약 6.5초. 브라우저/폰 실제 모델 경로와 구분."
           },
           {
             "id": "android",
@@ -1372,7 +1373,7 @@
   "changes": [],
   "file_count": 31,
   "public_snapshot": true,
-  "signature": "3f0e8741999839fe4d7fd47404ebed4f5076e7c7d6cc28938fb5c97788e58e06",
-  "checked_at": "2026-12-14T11:54:53.704231+00:00",
+  "signature": "511407f8c82cbc916526e411782ac80b7959a41af9bd0db77b6e929ea6e23890",
+  "checked_at": "2026-12-14T11:58:38.238822+00:00",
   "poll_seconds": 30
 }
